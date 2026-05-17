@@ -1,0 +1,29 @@
+class Menu:
+    def __init__(self):
+        self.items = [] # Item er database
+
+    def add_menu_item(self, item):
+        self.items.append(item)
+
+    def find_item(self, item_name):
+        for item in self.items:
+            if item.name.lower() == item_name.lower():
+                return item
+        return None
+    
+    def remove_item(self, item_name):
+        item = self.find_item(item_name)
+        if item:
+            self.items.remove(item)
+            print('Item Deleted !')
+        else:
+            print('Item Not Found !')
+            for item, quantity in self.cart.items.items():
+                print(f'{item.name} {item.price} {item.quantity}')
+            print('Total Price : {self.cart.total_price}')
+
+    def show_menu(self):
+        print('-----Menu-----')
+        print('Name\tPrice\tQuantity')
+        for item in self.items:
+            print(f'{item.name}\t{item.price}\t{item.quantity}')
